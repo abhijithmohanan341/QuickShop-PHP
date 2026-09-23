@@ -1,0 +1,123 @@
+CREATE TABLE `tbl_admin` (
+  `admin_id` int(11) NOT NULL,
+  `admin_name` varchar(60) NOT NULL,
+  `admin_email` varchar(60) NOT NULL,
+  `admin_password` varchar(60) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_booking` (
+  `booking_id` int(11) NOT NULL,
+  `booking_status` int(11) NOT NULL DEFAULT 0,
+  `booking_amount` int(11) NOT NULL,
+  `booking_date` varchar(50) NOT NULL,
+  `user_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_cart` (
+  `cart_id` int(11) NOT NULL,
+  `cart_qty` int(60) NOT NULL DEFAULT 1,
+  `cart_status` int(10) NOT NULL DEFAULT 0,
+  `booking_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_category` (
+  `category_id` int(11) NOT NULL,
+  `category_name` varchar(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_complaint` (
+  `complaint_id` int(11) NOT NULL,
+  `complaint_title` varchar(60) NOT NULL,
+  `complaint_content` varchar(60) NOT NULL,
+  `complaint_status` int(60) NOT NULL DEFAULT 0,
+  `complaint_reply` varchar(60) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `complaint_date` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_deliveryboy` (
+  `deliveryboy_id` int(11) NOT NULL,
+  `deliveryboy_name` varchar(60) NOT NULL,
+  `deliveryboy_email` varchar(60) NOT NULL,
+  `deliveryboy_contact` varchar(60) NOT NULL,
+  `deliveryboy_address` varchar(60) NOT NULL,
+  `deliveryboy_photo` varchar(60) NOT NULL,
+  `deliveryboy_proof` varchar(60) NOT NULL,
+  `place_id` varchar(60) NOT NULL,
+  `deliveryboy_password` varchar(60) NOT NULL,
+  `deliveryboy_status` int(11) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_district` (
+  `district_id` int(11) NOT NULL,
+  `district_name` varchar(70) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_gallery` (
+  `gallery_id` int(11) NOT NULL,
+  `gallery_image` varchar(100) NOT NULL,
+  `product_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_place` (
+  `place_id` int(11) NOT NULL,
+  `place_name` varchar(60) NOT NULL,
+  `district_id` varchar(60) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_product` (
+  `product_id` int(11) NOT NULL,
+  `product_name` varchar(60) NOT NULL,
+  `product_description` varchar(60) NOT NULL,
+  `product_photo` varchar(60) NOT NULL,
+  `product_price` int(60) NOT NULL,
+  `subcategory_id` int(11) NOT NULL,
+  `shop_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_rating` (
+  `rating_id` int(11) NOT NULL,
+  `rating_content` varchar(100) NOT NULL,
+  `rating_data` int(11) NOT NULL,
+  `rating_datetime` varchar(100) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_shop` (
+  `shop_id` int(11) NOT NULL,
+  `shop_name` varchar(60) NOT NULL,
+  `shop_email` varchar(60) NOT NULL,
+  `shop_contact` varchar(60) NOT NULL,
+  `shop_address` varchar(60) NOT NULL,
+  `place_id` varchar(60) NOT NULL,
+  `shop_logo` varchar(60) NOT NULL,
+  `shop_proof` varchar(60) NOT NULL,
+  `shop_password` varchar(60) NOT NULL,
+  `shop_status` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_stock` (
+  `stock_id` int(11) NOT NULL,
+  `stock_qty` int(60) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `stock_date` varchar(60) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_subcategory` (
+  `subcategory_id` int(11) NOT NULL,
+  `subcategory_name` varchar(60) NOT NULL,
+  `category_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `tbl_user` (
+  `user_id` int(11) NOT NULL,
+  `user_name` varchar(60) NOT NULL,
+  `user_email` varchar(60) NOT NULL,
+  `user_contact` varchar(60) NOT NULL,
+  `user_address` varchar(60) NOT NULL,
+  `place_id` varchar(60) NOT NULL,
+  `user_password` varchar(60) NOT NULL,
+  `user_photo` varchar(60) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
