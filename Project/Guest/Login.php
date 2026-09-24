@@ -20,6 +20,8 @@ if (isset($_POST['btn_submit'])) {
 
     if ($dataAdmin = $resAdmin->fetch_assoc()) {
         $_SESSION['aid'] = $dataAdmin['admin_id'];
+        $_SESSION['aname'] = $dataAdmin['admin_name'];
+
 ?>
         <script>
             window.location = "../Admin/Homepage.php";
@@ -28,6 +30,8 @@ if (isset($_POST['btn_submit'])) {
     } else if ($dataShop = $resShop->fetch_assoc()) {
         if ($dataShop['shop_status'] == 1) {
             $_SESSION['sid'] = $dataShop['shop_id'];
+            $_SESSION['sname'] = $dataShop['shop_name'];
+
         ?>
             <script>
                 window.location = "../Shop/HomePage.php";
@@ -48,6 +52,8 @@ if (isset($_POST['btn_submit'])) {
         }
     } else if ($dataUser = $resUser->fetch_assoc()) {
         $_SESSION['uid'] = $dataUser['user_id'];
+        $_SESSION['uname'] = $dataUser['user_name'];
+
         ?>
         <script>
             window.location = "../User/HomePage.php";
@@ -56,6 +62,8 @@ if (isset($_POST['btn_submit'])) {
     } else if ($dataDeliveryBoy = $resDeliveryBoy->fetch_assoc()) {
         if ($dataDeliveryBoy['deliveryboy_status'] == 1) {
             $_SESSION['did'] = $dataDeliveryBoy['deliveryboy_id'];
+            $_SESSION['dname'] = $dataDeliveryBoy['deliveryboy_name'];
+
         ?>
             <script>
                 window.location = "../Deliveryboy/HomePage.php";
