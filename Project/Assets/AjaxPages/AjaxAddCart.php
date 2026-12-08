@@ -46,7 +46,7 @@ $insQry=" insert into tbl_booking(user_id,booking_date)values('".$_SESSION["uid"
 			if($Con->query($insQry))
 			{
 				$selqry1="select MAX(booking_id) as id from tbl_booking";
-                $result=$Con->query($selqry1);
+                $result=$Con->query($selqry1); 
 				if($row=$result->fetch_assoc())
 				{
 					$bid=$row["id"];
