@@ -17,6 +17,9 @@
     <td><a href="MyBooking.php">My Bookings</a></td>
   </tr>
   <tr>
+    <td><a href="WishList.php">My WishList</a></td>
+  </tr>
+  <tr>
     <td><a href="MyProfile.php">My Profile</a></td>
   </tr>
   <tr>

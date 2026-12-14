@@ -39,6 +39,7 @@ if (isset($_POST["btn_checkout"])) {
 
         <table border="1" width="100%">
             <tr>
+                <th>Sl No</th>
                 <th>Product</th>
                 <th>Photo</th>
                 <th>Price</th>
@@ -49,6 +50,7 @@ if (isset($_POST["btn_checkout"])) {
 
             <?php
             $total = 0;
+            $i=0;
 
             $sel = "select * from tbl_booking b 
             inner join tbl_cart c on b.booking_id=c.booking_id
@@ -63,9 +65,13 @@ if (isset($_POST["btn_checkout"])) {
                 $qty = $row["cart_qty"];
                 $subtotal = $price * $qty;
                 $total = $total + $subtotal;
+
+            $i++;
             ?>
 
                 <tr id="row<?php echo $row["cart_id"]; ?>">
+
+                    <td><?php echo $i ?></td>
                     <td><?php echo $row["product_name"]; ?></td>
 
                     <td>
